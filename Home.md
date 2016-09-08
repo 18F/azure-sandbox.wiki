@@ -1,7 +1,6 @@
 Welcome to the azure-jenkins2-2016 wiki!
 
-Some thoughts and themes:
-
+How to work:
 - Implementation should be generic enough that there's nothing specific to any agency
 - Continuous testing, release, compliance
 - Short, working iterations
@@ -13,3 +12,9 @@ The automation process goals described as:
 > This document is intended for developers, build managers and product owners who want to automate their build, deployment and testing processes or adopt continuous integration and delivery techniques.
 
 should be reduced from a 88-page Word doc to an 8-page Markdown doc kept in version control.
+
+Main points:
+- Build Azure resources repeatably, e.g.: with Terraform or Azure Resource Manager (ARM)
+- Use Chef for managing resources repeatably
+- Demonstrate use of continuous compliance - only on the node side, since compliance against ARM would be moot as that build is someone else's problem.
+
