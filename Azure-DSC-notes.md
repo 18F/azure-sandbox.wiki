@@ -1,3 +1,5 @@
+[foo](bar)
+
 Links:
 
 [https://azure.microsoft.com/en-us/documentation/articles/virtual-machines-command-line-tools/](Azure CLI commands in Azure Service Management mode)
