@@ -17,10 +17,40 @@ Work so far:
 - bring up as win2012copy
 
 
-Next steps:
+## Next steps:
+
 - RDP to box
 - Git clone the DSC
 - Run it
+
+
+Notes
+````
+choco install git -y
+choco install vim -y
+git clone ...
+cd azure_sandbox
+git checkout pdb/azure_asm
+cd dsc
+.\washere.ps1
+Start-DSCConfiguration ./DSCConf1 -Force -Wait -Verbose
+```
+
+Then things got weird. See https://powershell.org/forums/topic/dcs-connection-error/ Some combination of the following fixed it:
+
+```
+Enable-PSRemoting
+winrm quickconfig # enable broad access to WinRM
+```
+
+Then this worked:
+
+````
+Start-DSCConfiguration ./DSCConf1 -Force -Wait -Verbose
+```
+
+Why we combine -Force and -Wait - (shrug)
+
 
 Then:
 - Fresh copy
