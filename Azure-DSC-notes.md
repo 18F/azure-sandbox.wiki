@@ -13,6 +13,7 @@ Work so far:
 - standup Win2012r2 in Azure
 - install choco and then powershell 5
 - sysprep image
+- copy as Win2012r2WPSAtom
 - bring up as win2012copy
 
 
