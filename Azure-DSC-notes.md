@@ -16,6 +16,15 @@ Work so far:
 - bring up as win2012copy
 
 
+Next steps:
+- RDP to box
+- Git clone the DSC
+- Run it
+
+Then:
+- Fresh copy
+- Do it via Automation -- Can this be done w/ Powershell from MacOS
+
 Interesting aside:
 ```
 brew cask install Caskroom/cask/powershell
