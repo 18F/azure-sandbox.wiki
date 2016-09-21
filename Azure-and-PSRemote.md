@@ -24,8 +24,9 @@ $uri = Get-AzureWinRMUri -ServiceName win2012copy2
 Set Up Credentials
 ```
 $pwd = "secret"
+$securePwd = $pwd | ConvertTo-SecureString -AsPlainText -Force
 $user = "azure"
-$credential = New-Object System.Management.Automation.PSCredential($user, $pwd)
+$credential = New-Object System.Management.Automation.PSCredential($user, $securePwd)
 ```
 
 Import Self-Signed cert
