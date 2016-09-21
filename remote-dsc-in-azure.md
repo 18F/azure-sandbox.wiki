@@ -14,7 +14,9 @@ $credential = New-Object System.Management.Automation.PSCredential($user, $secur
 
 Import SSL cert:
 ```
-
+Get-AzureCertificate -ServiceName $target |
+  select Data |
+  Import-Certificate  -CertStoreLocation cert:\CurrentUser\Root
 ```
 
 Create Common Information Management Session (CimSession)
