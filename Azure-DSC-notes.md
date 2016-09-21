@@ -7,7 +7,7 @@
 
 
 Relevant pages, in order:
-* [desktop w/ chocolatey](./wiki/Azure-Desktop-with-Chocolatey)
+* [desktop w/ chocolatey](./Azure-Desktop-with-Chocolatey)
 * [ssh and git in windows](./wiki/ssh-and-git-in-Windows)
 * [azure and powershell remoting](./wiki/Azure-and-PSRemote)
 * [remote dsc in Azure and CimSession](./wiki/remote-dsc-in-azure)
