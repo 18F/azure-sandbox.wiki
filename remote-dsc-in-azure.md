@@ -5,6 +5,7 @@ Use from previous page: `$uri`, `$credential`,
 Confirm PSSession:
 ```
 Enter-PSSession -ConnectionUri $uri -Credential $credential
+exit  # To return to host machine
 ```
 
 Create Common Information Management Session (CimSession)
