@@ -16,6 +16,6 @@ $cs = New-CimSession -ComputerName $uri.host -Credential $credential -SessionOpt
 
 Compile PS file into MOF, then run DSC:
 ```
-.\washere.ps1
+azure-sandbox/dsc/washere.ps1
 Start-DscConfiguration -Path .\DSCConf1 -Verbose -Force -CimSession $cs -Wait
 ```
