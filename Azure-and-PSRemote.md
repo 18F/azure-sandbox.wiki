@@ -13,5 +13,16 @@ Following on from https://www.opsgility.com/blog/windows-azure-powershell-refere
 the next bit is to get the credentials right.
 
 ```
-Get-Help Enter-PSSession
+# Set Up Credentials
+$pwd = "secret"
+$user = "azure"
+$credential = New-Object System.Management.Automation.PSCredential($user, $secPassword)
+
+# Import Self-Signed cert
+$x509 = Get-AzureCertificate -ServiceName win2012copy2
+$x509.data | Out-File x509data
+Import-Certificate .\x509data  -CertStoreLocation cert:\CurrentUser\Root
+
+# Start Session!
+Enter-PSSession -ConnectionUri $uri -Credential $credential
 ```
