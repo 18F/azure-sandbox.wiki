@@ -41,7 +41,9 @@ Start Session!
 Enter-PSSession -ConnectionUri $uri -Credential $credential
 ```
 
+Next: (./remote-dsc-in-azure)
 
+All commands, in case my edit above are wrong
 ```
 Add-AzureAccount
 Get-AzureSubscription
