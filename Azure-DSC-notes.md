@@ -1,5 +1,9 @@
-[foo](bar)
-[foo](bar)
+21 Sep 2016 Thoughts on approach
+
+- Set up a long-lived Win10 Workstation w/ Atom, PowershellISE, Git
+- Use powershell remoting/DSC remoting to manage nodes
+- Don't use Azure Automation as it may not be available
+  - At our scale, probably still overkill
 
 Links:
 
@@ -54,7 +58,7 @@ Why we combine -Force and -Wait - (shrug)
 
 Then:
 - Fresh copy
-- Do it via Automation -- Can this be done w/ Powershell from MacOS
+- Do it via Automation 
 
 Interesting aside:
 ```
