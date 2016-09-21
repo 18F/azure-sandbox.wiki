@@ -25,7 +25,7 @@ Set Up Credentials
 ```
 $pwd = "secret"
 $user = "azure"
-$credential = New-Object System.Management.Automation.PSCredential($user, $secPassword)
+$credential = New-Object System.Management.Automation.PSCredential($user, $pwd)
 ```
 
 Import Self-Signed cert
