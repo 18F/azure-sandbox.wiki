@@ -1,7 +1,7 @@
 ```
 choco install git
 choco install vim
-choco install posh-git
+choco install poshgit
 vim $PROFILE
 ```
 
