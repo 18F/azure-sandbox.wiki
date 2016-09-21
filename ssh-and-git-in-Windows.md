@@ -16,7 +16,7 @@ Open new powershell windows
 ```
 ssh-keygen # set up new ssh keypair
 # Add keypair to GitHub
-Start-SSH-Agent
-ssh-add # 
-git clone 
+Start-SSH-Agent  # Posh starts SSH-Agent
+ssh-add 
+git clone git@github.com:18F/azure-sandbox.git 
 ```
