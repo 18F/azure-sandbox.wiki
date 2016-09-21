@@ -1,11 +1,20 @@
 [Previous Azure-and-PSRemote](Azure-and-PSRemote)
 
-Use from previous page: `$uri`, `$credential`, 
+Repeating the from previous page, set  `$uri`, `$credential`,  with:
 
-Confirm PSSession:
 ```
-Enter-PSSession -ConnectionUri $uri -Credential $credential
-exit  # To return to host machine
+$target = "18faz-sqls1"
+$uri = Get-AzureWinRMUri -ServiceName $target
+
+$user = "18fazure"
+$pwd = "secret"
+$securePwd = $pwd | ConvertTo-SecureString -AsPlainText -Force
+$credential = New-Object System.Management.Automation.PSCredential($user, $securePwd)
+```
+
+Import SSL cert:
+```
+
 ```
 
 Create Common Information Management Session (CimSession)
