@@ -3,6 +3,7 @@ Get the tools installed:
 ```
 choco install windowsazurepowershell
 ```
+The Powershell window may unexpectedly close during this install, it still seems to work.
 
 Set up with Azure credentials and make sure the plumbing works:
 
