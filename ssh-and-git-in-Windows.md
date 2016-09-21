@@ -8,7 +8,7 @@ vim $PROFILE
 Append to $PROFILE:
 
 ```
-$env:path += ";" + (Get-Item "Env:ProgramFiles(x86)").Value + "\Git\bin"
+$env:path += ";" + (Get-Item "Env:ProgramFiles").Value + "\Git\usr\bin"
 ```
 
 Open new powershell windows
