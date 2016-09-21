@@ -4,6 +4,7 @@ Get the tools installed. The Powershell window may unexpectedly close during thi
 choco install windowsazurepowershell
 ```
 
+If you have never opened IE, open it now and accept the default configuration so that the following steps work.
 
 Set up with Azure credentials and make sure the plumbing works:
 
