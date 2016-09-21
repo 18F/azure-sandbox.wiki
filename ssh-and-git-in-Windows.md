@@ -5,7 +5,7 @@ choco install poshgit
 vim $PROFILE
 ```
 
-Set to:
+Append to $PROFILE:
 
 ```
 $env:path += ";" + (Get-Item "Env:ProgramFiles(x86)").Value + "\Git\bin"
