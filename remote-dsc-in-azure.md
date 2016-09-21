@@ -20,3 +20,9 @@ vim azure-sandbox/dsc/washere.ps1  # Adjust "AllNodes" Data
 azure-sandbox/dsc/washere.ps1
 Start-DscConfiguration -Path .\DSCConf1 -Verbose -Force -CimSession $cs -Wait
 ```
+
+Verify that it worked
+```
+Enter-PSSession -ConnectionUri $uri -Credential $credential
+ls c:\  # See "dsc_was_here"
+```
