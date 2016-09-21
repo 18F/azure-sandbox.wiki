@@ -1,4 +1,6 @@
 
+A useful link: https://www.opsgility.com/blog/windows-azure-powershell-reference-guide/introduction-remote-powershell-with-windows-azure/  The tooling has improved since that was written, but the ideas are about right.
+
 Get the tools installed. The Powershell window may unexpectedly close during this install, it still seems to work.
 ```
 choco install windowsazurepowershell
