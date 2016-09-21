@@ -5,6 +5,13 @@
 - Don't use Azure Automation as it may not be available
   - At our scale, probably still overkill
 
+
+Relevant pages, in order:
+* ./wiki/Azure-Desktop-with-Chocolatey
+* ./wiki/ssh-and-git-in-Windows
+* ./wiki/Azure-and-PSRemote
+* ./wiki/remote-dsc-in-azure
+
 Links:
 
 [https://azure.microsoft.com/en-us/documentation/articles/virtual-machines-command-line-tools/](Azure CLI commands in Azure Service Management mode)
