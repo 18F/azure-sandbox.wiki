@@ -1,4 +1,6 @@
-[Previous Azure-and-PSRemote](Azure-and-PSRemote)
+Previous [Azure-and-PSRemote](Azure-and-PSRemote)
+
+Interesting Link: https://azure.microsoft.com/en-us/documentation/articles/automation-dsc-onboarding/
 
 Repeating the from previous page, set  `$uri`, `$credential`,  with:
 
