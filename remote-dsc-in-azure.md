@@ -74,3 +74,6 @@ $cs = New-CimSession -ComputerName $uri.host -Port $uri.port -Credential $creden
 Write-Verbose "Starting DSC"
 Start-DscConfiguration -Path $dscPath -Verbose -Force -CimSession $cs -Wait
 ```
+
+
+Next [DSC Bootstrapping in Azure](dsc-bootstrapping-in-azure)
