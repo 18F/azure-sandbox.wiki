@@ -31,4 +31,20 @@ net use i: \\18fazsandbox2.file.core.windows.net\install  $using:StorageKey /use
 - Logging in via `Enter-PSSession` will not see the net install, but it's there for DSC use
 - The use of `cmdkey` to persist credentials for net use did not work for me, the output of `net use /list` on the target machine was always empty.
 
+# Stuck DSC Runs
 
+This tip from the book Learning Powershell DSC:
+
+```
+Remove-Item $env:systemRoot/system32/configuration/pending.mof -Force;
+Get-Process *wmi* | Stop-Process -Force;
+Restart-Service winrm -Force 
+```
+
+Supposedly not needed in WMF5.
+
+also: to remove certs:
+
+```
+Get-ChildItem Cert:/LocalMachine/Root | Where {$_.Subject -eq "CN=18faz-sql1.cloudapp.net"} | Remove-Item
+```
