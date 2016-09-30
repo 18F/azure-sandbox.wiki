@@ -1,5 +1,3 @@
-# TFS Install
-
 ## TFS 2015
 
 0. Launch Windows 2012 Server
