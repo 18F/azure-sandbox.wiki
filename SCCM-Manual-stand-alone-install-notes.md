@@ -4,7 +4,8 @@ Mostly via
 https://blogs.technet.microsoft.com/keithmayer/2013/06/24/step-by-step-build-a-free-system-center-2012-configuration-manager-sp1-lab-in-the-cloud/
 .  See full article for specifics
 
-> SCCM depends heavily on both ActiveDirectory and SQL Server.
+SCCM depends heavily on both **ActiveDirectory** and **SQL Server**.
+These notes cover installing a local SQL server -- we will be using some standalone SQL server for the real production install.  Also, I'm sort of assuming that there is an existing ActiveDirectory server that we'll be using.
 
 
 This was all point-and-click work, via the following steps.  Many more details in the link above.
