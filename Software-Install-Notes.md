@@ -83,6 +83,7 @@ Click 'CODE', or browse here: `http://tfs:8080/tfs/DefaultCollection/_git/TFS-te
 
 I can't find a trial version of this to install.
 http://www8.hp.com/us/en/software-solutions/static-code-analysis-sast/index.html
+Only the SaaS version of HP Fortify is only available for trial 
 
 
 # HP Quality Center / ALM
