@@ -5,6 +5,9 @@
 2. Install Basic Server (for now, Full requires a separate SQL server)
 3. It pretty much configures itself.
 
+This install was easy.
+This seems like it covers all important bases w.r.t. git projects, and should be a good replacement for github.
+
 ## New Team Project
 Visit `http://tfs:8080/tfs/DefaultCollection/_admin` and click "New team project".  Select "Agile" and "Git".  I called it "TFS-test", this is the name for both the Project and the git repo.
 
