@@ -95,6 +95,11 @@ Only the SaaS version of HP Fortify is only available for trial
 **Q::** Why do we need this _and_ TFS?
 Trial: http://www8.hp.com/us/en/software-solutions/quality-center-quality-management/try-now.html
 
+I got this url from a customer service guy:
+https://ssl.www8.hp.com/us/en/ssl/dlc/software_download.html?parentUrl=http%3A%2F%2Fwww8.hp.com%2Fus%2Fen%2Fsoftware-solutions%2Fquality-center-quality-management%2Ftry-now.html%3FcompURI%3Dtcm%3A245-1674356&fv=FLEX2%20SW3&jumpid=va_2x395qkjhp_AID-510081341&origin_id=510081341&subbu=TSG.Software&simpletitle=try%20now%2F%20hp%20quality%20center%20and%20management%20software&compURI=tcm%3A245-1674356&analytics_page_name=3.0&parentPageName=3.0&st=%2Fus%2Fen%2Fsoftware-solutions%2Fquality-center-quality-management&wsi=R11374&bu=TSG&metrics_asset_value=EB&as=software&lang=en&cc=us&prodNumber=T7333GAE&siebelid=7738&resouce_type=Trial%20Software&cpt_resource_type=hp.resource_type.software_trial.label&doctitle=HPE%20Quality%20Center%20%26%20ALM%20Octane%2012.50%20SW%20E-Media&sectionid=software&autoSubmit=true
+
+Having trouble installing HP ALM b/c I don't have 8G of avail. memory.
+
 # Solar Winds
 
 | Version | Requires |
