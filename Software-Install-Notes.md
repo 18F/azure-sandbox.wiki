@@ -103,3 +103,28 @@ Must register to get a trial download key: https://www.titania.com/user
 
 Typical .exe clickthrough installer, used all defaults.
 I'm not sure how to use Nipper but it runs just fine.
+
+# App Detective
+
+| Version | Requires |
+| --- | --- |
+| 8.5 | SQL Server |
+
+https://www.trustwave.com/Products/Database-Security/AppDetectivePRO/
+
+msi based installer, all defaults used.
+This one required a reboot in the middle of the installer:  run installer, reboot, re-run installer.
+
+Not sure how to use AppDetective but it runs.
+
+# AppScan
+
+| Version | Requires |
+| --- | --- |
+| 9.0.3.2 |  |
+
+IBM product, much registration required for demo
+http://www-03.ibm.com/software/products/en/appscan
+
+Long install.
+Another scanner, runs ok.
