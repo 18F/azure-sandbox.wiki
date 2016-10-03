@@ -1,6 +1,6 @@
-| Version | 
-| --- |
-| 2012 SP2 |
+| Version | Requires |
+| --- | --- |
+| 2012 SP2 | SQL Server, Active Directory Server |
 
 Mostly via
 https://blogs.technet.microsoft.com/keithmayer/2013/06/24/step-by-step-build-a-free-system-center-2012-configuration-manager-sp1-lab-in-the-cloud/
