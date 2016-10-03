@@ -75,6 +75,23 @@ Click 'CODE', or browse here: `http://tfs:8080/tfs/DefaultCollection/_git/TFS-te
 - [x] Checkout, Commit, Pull, Push, Branches
 - [x] Pull requests with review, visual diff, online editor
 
+# HP Fortify
+
+| Version | Requires |
+| --- | --- |
+| |  |
+
+I can't find a trial version of this to install.
+http://www8.hp.com/us/en/software-solutions/static-code-analysis-sast/index.html
+
+
+# HP Quality Center / ALM
+
+| Version | Requires |
+| --- | --- |
+| | |
+
+Trial: http://www8.hp.com/us/en/software-solutions/quality-center-quality-management/try-now.html
 
 # Solar Winds
 
