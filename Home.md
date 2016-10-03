@@ -22,5 +22,5 @@ Main points:
 ### Install notes
 Most of the software we must install for "The Scan" is new to me, here are some notes from manual installs.
 
-- [SCCM](/TFS Install)
+- [TFS-Install](TFS-Install)
 
