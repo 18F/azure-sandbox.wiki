@@ -1,4 +1,6 @@
-# SCCM Manual Node
+| Version | 
+| --- |
+| 2012 SP2 |
 
 Mostly via
 https://blogs.technet.microsoft.com/keithmayer/2013/06/24/step-by-step-build-a-free-system-center-2012-configuration-manager-sp1-lab-in-the-cloud/
