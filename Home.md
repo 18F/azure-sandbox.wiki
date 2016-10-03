@@ -18,3 +18,9 @@ Main points:
 - Use Chef for managing resources repeatably
 - Demonstrate use of continuous compliance - only on the node side, since compliance against ARM would be moot as that build is someone else's problem.
 
+
+### Install notes
+Most of the software we must install for "The Scan" is new to me, here are some notes from manual installs.
+
+- [SCCM](/TFS Install)
+
