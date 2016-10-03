@@ -4,8 +4,10 @@ Mostly via
 https://blogs.technet.microsoft.com/keithmayer/2013/06/24/step-by-step-build-a-free-system-center-2012-configuration-manager-sp1-lab-in-the-cloud/
 .  See full article for specifics
 
+> SCCM depends heavily on both ActiveDirectory and SQL Server.
 
-This was all point-and-click work, and loosely followed these steps:
+
+This was all point-and-click work, via the following steps.  Many more details in the link above.
 
 0. Create 'SCCM' Resource Group, **put all following resources into it**.
 0. Create 'SccmNet' Virtual Network.
