@@ -24,4 +24,7 @@ Most of the software we must install for "The Scan" is new to me, here are some 
 
 - SCCM : [SCCM-Manual-stand-alone-install-notes](SCCM-Manual-stand-alone-install-notes)
 - TFS : [TFS-Install](TFS-Install)
+- HP QC : If we're using TFS why do we need this also?
+- SolarWinds : [Solar-Winds-Install](Solar-Winds-Install)
+- Nipper : [Nipper-Install](Nipper-Install)
 
