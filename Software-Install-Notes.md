@@ -1,3 +1,5 @@
+The version used for install noted in each case below.  The installed version often differs from the versions specified in email...
+
 # SCCM
 | Version | Requires |
 | --- | --- |
@@ -144,3 +146,15 @@ This does not seem like a windows tool
 http://keremozt.blogspot.com/2015/07/siem-deployment-installing-hp-arcsight-smartconnector-on-windows.html
 
 There does appear to be some windows support via "Smart Connectors", also mentioned in the link above.
+
+# Nessus
+
+| Version | Requires |
+| --- | --- |
+| 6.8.1 | |
+
+https://www.tenable.com/products/nessus/select-your-operating-system
+I was able to 'ignore' some errors during the msi install process.
+Register for 'home' to get activation code: https://www.tenable.com/products/nessus-home
+
+Runs as a web-app on localhost.  Works.
