@@ -20,13 +20,6 @@ Main points:
 
 
 ### Install notes
-Most of the software we must install for "The Scan" is new to me, here are some notes from manual installs.
-
-- SCCM : [SCCM-Manual-stand-alone-install-notes](SCCM-Manual-stand-alone-install-notes)
-- TFS : [TFS-Install](TFS-Install)
-- HP QC : If we're using TFS why do we need this also?
-- SolarWinds : [Solar-Winds-Install](Solar-Winds-Install)
-- Nipper : [Nipper-Install](Nipper-Install)
-- AppDetective : [App-Dectective-Install](App-Detective-Install)
-- AppScan : [AppScan-Install](AppScan-Install)
+Most of the software we must install for "The Scan" is new to me.
+There are [Software-Install-Notes](Software-Install-Notes).
 
