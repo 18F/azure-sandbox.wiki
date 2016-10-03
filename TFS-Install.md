@@ -1,6 +1,6 @@
-| Version | 
-| --- |
-| 2015 |
+| Version | Requires |
+| --- | --- |
+| 2015 | SQL Server |
 
 0. Launch Windows 2012 Server
 1. Download TFS installer https://www.visualstudio.com/tfs/
