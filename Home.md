@@ -27,4 +27,6 @@ Most of the software we must install for "The Scan" is new to me, here are some 
 - HP QC : If we're using TFS why do we need this also?
 - SolarWinds : [Solar-Winds-Install](Solar-Winds-Install)
 - Nipper : [Nipper-Install](Nipper-Install)
+- AppDetective : [App-Dectective-Install](App-Detective-Install)
+- AppScan : [AppScan-Install](AppScan-Install)
 
