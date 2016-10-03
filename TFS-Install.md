@@ -1,5 +1,9 @@
 ## TFS 2015
 
+| Version | 
+| --- |
+| 2015 |
+
 0. Launch Windows 2012 Server
 1. Download TFS installer https://www.visualstudio.com/tfs/
 2. Install Basic Server (for now, Full requires a separate SQL server)
