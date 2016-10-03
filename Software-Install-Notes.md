@@ -91,6 +91,7 @@ http://www8.hp.com/us/en/software-solutions/static-code-analysis-sast/index.html
 | --- | --- |
 | | |
 
+**Q::** Why do we need this _and_ TFS?
 Trial: http://www8.hp.com/us/en/software-solutions/quality-center-quality-management/try-now.html
 
 # Solar Winds
