@@ -90,7 +90,7 @@ Only the SaaS version of HP Fortify is only available for trial
 
 | Version | Requires |
 | --- | --- |
-| | |
+| | 8g RAM |
 
 **Q::** Why do we need this _and_ TFS?
 Trial: http://www8.hp.com/us/en/software-solutions/quality-center-quality-management/try-now.html
