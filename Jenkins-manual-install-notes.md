@@ -102,13 +102,12 @@ It's not yet clear the best way to integrate TFS/Jenkins; i.e. automatically bui
 
 **What we're doing now:**
 - username/password store in Jenkins used to access TFS on our behalf
-- ~Polling every minute for new changes on the repo instead of listening for events.~
 - Using TFS -> Jenkins Hooks to build things
 
 **What we might do instead:**
 - Use ActiveDirectory for auth
 - TFS Jenkins Plugin for auto-building PRs, badging projects in TFS, etc isn't working (yet?)
-- ~TFS Git Hook setup seems like it could target Jenkins but didn't seem to work (yet?)~
+- TFS Git Hook setup seems like it works and should target Jenkins but didn't seem to work (yet?)
 
 
 ### Ruby Project Setup
