@@ -37,7 +37,7 @@ choco install ruby
 
 ## Jenkins
 
-** Re: Git Auth **
+**Re: Git Auth**
 For auth to/from TFS/Git, I had to add my own credentials to Jenkins.
 I also had to change some git configs in order for this auth to work:
 
