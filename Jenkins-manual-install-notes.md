@@ -96,6 +96,20 @@ sc.exe stop JennkinsSlave
 sc.exe start JenkinsSlave
 ```
 
+### Jenkins / TFS(Git) Integration
+
+It's not yet clear the best way to integrate TFS/Jenkins; i.e. automatically build on new branches, pull requests, merges, etc.  Both in terms of tech used as well as compliance.
+
+**What we're doing now:**
+- username/password store in Jenkins used to access TFS on our behalf
+- Polling every minute for new changes on the repo instead of listening for events.
+
+**What we might do instead:**
+- Use ActiveDirectory for auth
+- TFS Jenkins Plugin for auto-building PRs, badging projects in TFS, etc isn't working (yet?)
+- TFS Git Hook setup seems like it could target Jenkins but didn't seem to work (yet?)
+
+
 ### Ruby Project Setup
 We can build ruby projects (still not native extensions) with this:
 
