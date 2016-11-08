@@ -37,6 +37,16 @@ choco install ruby
 
 ## Jenkins
 
+** Re: Git Auth **
+For auth to/from TFS/Git, I had to add my own credentials to Jenkins.
+I also had to change some git configs in order for this auth to work:
+
+```
+git config --global --unset credential.helper
+git config --system --unset credential.helper
+```
+
+I think that eventually, Jenkins will have its own user for auth-ing w/ Git.  Hopefully we can have Jenkins master/slaves run as this user so we don't have to input creds into Jenkins forms.
 
 ### Master
 
