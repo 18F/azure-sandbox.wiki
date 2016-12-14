@@ -2,6 +2,79 @@ From Slack on 13 Dec 2016:
 
 ---
 
+Peter Burkholder (DCA, he, 🚴🏼) [10:48 AM]  
+We we're having a conversation about Terraform in our #ts-tsa-cloud channel, and we're wondering if there are accepted patterns for managing the TF state file at 18F. For those of you wondering what I mean,
+
+[10:49]  
+When you spin up infra w/ Terraform, you'll end up with a .tfstate file that encodes all of the infrastructure you just spun up.
+
+[10:50]  
+So if you want to modify the infra later, terraform can plan around the existing state, especially if parts of it are not fully captured by API calls to the provider
+
+[10:51]  
+To collaborate on managing that collection of infra, the team needs to be able to share that state in a rational way.
+
+[10:52]  
+Terraform's Atlas product is supposed to make that possible
+
+[10:52]  
+It may be a completely solved problem, but I thought I'd ask.
+
+[10:52]  
+(I'm about a year behind on my knowledge of Terraform internals)
+
+Clint Troxel (JAC, ⛷) [10:58 AM]  
+Last time I looked, storing in S3 seemed recommended.  But now I see people using Vault to encrypt locally.  _Wonders if anyone has experience using Vault like this_
+
+M. Adam Kendall (Salem VA) [10:58 AM]  
+@peterb we use S3 storage on cloud.gov
+
+Peter Burkholder (DCA, he, 🚴🏼) [10:59 AM]  
+@clint by locally, do you mean stored distributed across a Vault within your infra?
+
+Clint Troxel (JAC, ⛷) [11:00 AM]  
+I ran across something where users were using some Vault “encryption as a service” (I guess so people can “share”), and then just checking the file into source control.
+
+[11:01]  
+Well, I mis-remember/mis-understand.   It’s “Tranist backend”, which I don’t really get: https://www.vaultproject.io/docs/secrets/transit/
+ vaultproject.io
+Secret Backend: Transit - Vault by HashiCorp
+The transit secret backend for Vault encrypts/decrypts data in-transit. It doesn't store any secrets. 
+
+M. Adam Kendall (Salem VA) [11:01 AM]  
+@peterb for ref our terraform apply script that sets up our remote state: https://github.com/18F/cg-pipeline-tasks/blob/master/terraform-apply.sh#L37
+ GitHub
+18F/cg-pipeline-tasks
+cg-pipeline-tasks - Concourse common tasks 
+ 
+ 
+
+Clint Troxel (JAC, ⛷) [11:02 AM]  
+Oh, @adamkendall here’s the article I’m remembering: https://opencredo.com/securing-terraform-state-with-vault/
+ OpenCredo
+Securing Terraform state with Vault - OpenCredo
+How to use Vault's' encryption as a service functionality' via terrahelp, a go based CLI tool, to secure terraform state files 
+April 2nd at 6:57 PM
+ 
+ 
+
+Jez Humble (DC, he) [11:34 AM]  
+S3 is the standard way to store tfstate if you’re terraforming AWS
+
+[11:34]  
+https://www.terraform.io/docs/state/remote/s3.html
+ terraform.io
+Remote State Backend: s3 - Terraform by HashiCorp
+Terraform can store the state remotely, making it easier to version and work with in a team. 
+
+[11:35]  
+there is an Azure remote state backend too: https://www.terraform.io/docs/state/remote/azure.html
+ terraform.io
+Remote State Backend: azure - Terraform by HashiCorp
+Terraform can store the state remotely, making it easier to version and work with in a team. 
+
+[snip ...]
+
 Peter Burkholder (DCA, he, 🚴🏼) [12:34 PM]  
 Charity has some good posts on Terraform, e.g.: https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/
  charity.wtf mipsytipsy
