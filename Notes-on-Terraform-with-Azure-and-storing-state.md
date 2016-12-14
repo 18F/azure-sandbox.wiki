@@ -80,17 +80,8 @@ Charity has some good posts on Terraform, e.g.: https://charity.wtf/2016/03/30/t
  charity.wtf mipsytipsy
 Terraform, VPC, and why you want a tfstate file per env
 How to blow up your entire infrastructure with this one great trick!  Or, how you can isolate the blast radius of terraform explosions by using a separate state file per environment. 
- 
- 
 
-M. Adam Kendall (Salem VA) [12:35 PM]  
-@amanda that’s currently in the Brewfile to install libgit2, probably should be part of the `seekrets-install` instead so its more standalone @alain can you make that change?
-
-Alain Hoang (18F, HOU, him, 8-5CT) [12:36 PM]  
-I was going to suggest having a check in seekrets install for libgit2
-
-Amanda Robinson (DC • she/her) [12:38 PM]  
-I think installing it as part of the seekrets install would be ideal. We want this to _just work_ so that we’ve got the lowest barrier to entry possible.
+[snip]
 
 M. Adam Kendall (Salem VA) [12:42 PM]  
 @peterb btw, this is why we have our terraform split into modules, and stacks (our envs) https://github.com/18F/cg-provision/tree/master/terraform
@@ -98,10 +89,7 @@ M. Adam Kendall (Salem VA) [12:42 PM]
 18F/cg-provision
 cg-provision - cloud.gov infrastructure provisioning and deployment 
  
- 
-
-Alain Hoang (18F, HOU, him, 8-5CT) [12:42 PM]  
-Okay, submitted a patch to just install
+[snip]
 
 Jay Huie (DC) [12:43 PM]  
 @peterb - Re: TFState — Jez’s pattern was to keep it in S3 and let the CI/CD pull the trigger on it
