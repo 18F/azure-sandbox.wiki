@@ -34,7 +34,7 @@ provider "azurerm" {
 - **Testing**:
   - `az group create -l usgovvirginia -n MyRG`
   - `az group delete -n MyRG`
-- **Deleting the service principal: **: `az ad app delete --id (client GUID)`
+- **Deleting the service principal**: `az ad app delete --id (client GUID)`
  
 ### A few tips
 
