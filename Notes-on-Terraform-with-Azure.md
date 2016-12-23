@@ -1,3 +1,7 @@
+
+
+
+# Notes on Terraform with Azure and storing state
 From Slack on 13 Dec 2016:
 
 ---
