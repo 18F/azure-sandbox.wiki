@@ -6,6 +6,11 @@
 The terraform azurerm provider page at https://www.terraform.io/docs/providers/azurerm/ buries the lede, namely that setting up a service principal for Azure with the CLI is dead simple, namely:
 
 - install `az-cli` (note, it won't work unless you have version _newer_ than v0.1.0b11, as the USGov endpoints were incorrect before that)
+- Use `az configure` to set up for work with USGov (or edit `~/.azure/context_config/default`) to contain: ```
+[context]
+#cloud = AzureCloud
+cloud = AzureUSGovernment
+```
 - authenticate `az login`
 - create a "Contributor" service principal: `az ad sp create-for-rbac --role="Contributor"`, which generate something like:
 ```
@@ -27,6 +32,9 @@ provider "azurerm" {
 
 ```
  
+### A few tips
+
+`az` is buggy, but has nicer features (like create-for-rbac). It seem 
 
 ## with Azure and storing state
 From Slack on 13 Dec 2016:
