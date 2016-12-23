@@ -35,7 +35,7 @@ provider "azurerm" {
  
 ### A few tips
 
-`az` is buggy, but has nicer features (like create-for-rbac). It seem 
+`az` is buggy, but has nicer features (like create-for-rbac). I couldn't get `az login` to use my correct Azure account, so I used `azure login` (from `az-xplat-cli`) to login to the correct account, then used the `az` commands with that authentication
 
 ## with Azure and storing state
 From Slack on 13 Dec 2016:
