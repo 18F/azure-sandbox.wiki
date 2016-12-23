@@ -1,7 +1,34 @@
 
+## Getting started w/ Azure & Terraform
 
+**Terraform does not yet (as of 23 Dec 2016) work with USGov: https://github.com/hashicorp/terraform/issues/10895**
 
-# Notes on Terraform with Azure and storing state
+The terraform azurerm provider page at https://www.terraform.io/docs/providers/azurerm/ buries the lede, namely that setting up a service principal for Azure with the CLI is dead simple, namely:
+
+- install `az-cli` (note, it won't work unless you have version _newer_ than v0.1.0b11, as the USGov endpoints were incorrect before that)
+- authenticate `az login`
+- create a "Contributor" service principal: `az ad sp create-for-rbac --role="Contributor"`, which generate something like:
+```
+{
+  "appId": "b7b3e331-e95c-4847-b0ee-7022a1e7c1ee",
+  "name": "http://azure-cli-2016-12-22-17-43-01",
+  "password": "be608339-f306-49c6-a652-7a4ef7389d10",
+  "tenant": "bfdb5536-2a6f-4d1a-a390-658ee677f796"
+}
+```
+- create `something.tf` file with:
+```
+provider "azurerm" {
+  subscription_id = "(your subscription id)"
+  tenant_id = "(the `tenant` field from above JSON)"
+  client_id = "(the `appId` field from above JSON)"
+  client_secret = "(the `password` field from above JSON)"
+}
+
+```
+ 
+
+## with Azure and storing state
 From Slack on 13 Dec 2016:
 
 ---
