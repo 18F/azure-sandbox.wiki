@@ -18,3 +18,14 @@ az storage container create --fail-on-exist --account-name $account \
 az storage blob upload --account-name $account \
  -c powershell -f $module -n $module
 ```
+
+Generate 24h read-only token
+
+```
+expiry=$(gdate -d '2 hours' -Iminutes -u | sed 's/+00:00/Z/')
+token=$(az storage container generate-sas \
+  -n powershell --account-name $account --permissions r --expiry "$expiry")
+token_url=$(echo https://$account.blob.core.usgovcloudapi.net/$container/$module?$token |
+   sed -e 's/"//g')
+echo $token_url
+```
