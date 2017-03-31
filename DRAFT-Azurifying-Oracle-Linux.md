@@ -560,3 +560,56 @@ WARNING! /etc/resolv.conf will be deleted.
 scp
 
 ----
+
+The Oracle Linux (OL) image we have is 
+is a dynamic disk that isn't buld for deployment 
+to a cloud environment.
+
+This resource instantiates a Ubuntu 16.10 box
+to provide a *workbench* where we can apply the 
+necessary adjustments for the OL image to work.
+
+ A few notes:
+ - The Ubuntu box needs a recent version of `qemu-utils` to convert the .vhd from dynamic disk to fixed disk, per the bug report at https://bugs.launchpad.net/qemu/+bug/1490611. The binaries are from https://launchpad.net/ubuntu/+source/qemu/1:2.5+dfsg-5ubuntu10.10, the AMD64 build
+
+
+ ```PS C:\Users\Peter.Burkholder\Projects\Azure_Infrastructure_Automation\AzureRM\Development> Get-AzureRMStorageAccount -ResourceGroupName devcoreva -Na
+me ${agency}devinstallfilesva
+
+> --resource-types sco --services b \
+> --expiry $(gdate +"%Y-%m-%dT%H:%MZ" -u -d "2 hours")
+o
+```
+
+```
+Enable-Proxy
+Login-AzureRMAccount -EnvironmentName AzureUSGovernment
+$storageAccount = Get-AzureRMStorageAccount -ResourceGroupName devcoreva -Name ${agency}devinstallfilesva
+$startTime = Get-Date
+$expiryTime = $startTime.addHours(2)
+$token =  New-AzureStorageContainerSASToken -Name ubuntu -Permission 'r' -StartTime $startTime -ExpiryTime $expiryTime -Context $storageAccount.context 
+
+Write-Host "wget -o qemu-utils.dpk \"https://${agency}devinstallfilesva.blob.core.usgovcloudapi.net/ubuntu/qemu-utils_2.5%2Bdfsg-5ubuntu10.10_amd64.deb$token\""
+
+```
+
+-----------
+
+Configuring the workbench system to correctly configure the Oracle Linux system is not feasible with our current resources. To back up a bit:
+
+- our ultimate goal is to have a working Linux platform where we can install our Chef Server. We have at least two ways of getting there:
+  - 1: ideally  we would start with an Azure marketplace image (Ubuntu, Debian, Redhat Linux), and harden appropriately
+  - 2 less desirably, we would take a custom .VHD and apply the necessary changes that it can run in Azure
+
+We are on the path for option 2. Our current option 2 status is that:
+- I've received the OL VHD, which I'll call OracleLinux_phase0, which is in Azure at: https://${agency}devstorageva.blob.core.usgovcloudapi.net/vhdimages/Oracle%20Linux.vhd
+- I've used Oracle VirtualBox on my GSA Mac GFE to mount the VHD and apply the steps outlined here: https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-oracle-create-upload-vhd to create OracleLinux_phase1, which is at https://${agency}devstorageva.blob.core.usgovcloudapi.net/vhdimages/OracleLinux_phase1.vhd
+- The next phase is convert the phase1 VHD from a dynamic disk to a fixed disk.
+  - The Golang based utilities for this from Microsoft do not work with the AzureUSGovernment endpoints, as noted here: https://github.com/Microsoft/azure-vhd-utils/issues/43, and also as Azure Support Request 117033115540115
+  - The remaining option to convert to fixed disk is to use Qemu utils - This requires a short-lived UbuntuLinux image that has:
+    - Azure utilities
+    - a recent version of qemu-utils
+    - connectivity to the Azure storage accounts
+  - The installation of qemu and azure-client has multiple package dependencies, so it's required that the Linux image have access to the appropriate package repositories to install not just the packages listed, but all the prerequisite dependencies.
+
+Until such time as we can run Linux in an isolated resource group or subscription with package repository access, this work is blocked.
