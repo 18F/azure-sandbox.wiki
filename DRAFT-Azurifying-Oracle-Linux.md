@@ -345,3 +345,218 @@ diff -u /mnt/root/root/archives/sshd_config sshd_config
  ```
 
 -------
+
+# Create a VM from a specialized VHD disk
+
+<a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2Fazure-quickstart-templates%2Fmaster%2F201-vm-specialized-vhd%2Fazuredeploy.json" target="_blank">
+    <img src="http://azuredeploy.net/deploybutton.png"/>
+</a>
+<a href="http://armviz.io/#/?load=https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2Fazure-quickstart-templates%2Fmaster%2F201-vm-specialized-vhd%2Fazuredeploy.json" target="_blank">
+    <img src="http://armviz.io/visualizebutton.png"/>
+</a>
+
+## Prerequisite 
+- VHD file that you want to create a VM from already exists in a storage account.
+
+```
+NOTE
+
+This template will create an additional Standard_GRS storage account for enabling boot diagnostics each time you execute this template. To avoid running into storage account limits, it's best to delete the storage account when the VM is deleted.
+```
+
+This template creates a VM from a specialized VHD. The VHD file can be located in a storage account using a tool such as Azure Storage Explorer http://storageexplorer.com/
+
+If you are looking to accomplish the above scenario through PowerShell instead of a template, you can use a PowerShell script like below
+
+##### Variables
+    ## Global
+    $rgName = "testrg"
+    $location = "westus"
+
+    ## Storage
+    $storageName = "teststore"
+    $storageType = "Standard_GRS"
+
+    ## Network
+    $nicname = "testnic"
+    $subnet1Name = "subnet1"
+    $vnetName = "testnet"
+    $vnetAddressPrefix = "10.0.0.0/16"
+    $vnetSubnetAddressPrefix = "10.0.0.0/24"
+
+    ## Compute
+    $vmName = "testvm"
+    $computerName = "testcomputer"
+    $vmSize = "Standard_A2"
+    $osDiskName = $vmName + "osDisk"
+
+##### Resource Group
+    New-AzureRmResourceGroup -Name $rgName -Location $location
+
+##### Storage
+    $storageacc = New-AzureRmStorageAccount -ResourceGroupName $rgName -Name $storageName -Type $storageType -Location $location
+
+##### Network
+    $pip = New-AzureRmPublicIpAddress -Name $nicname -ResourceGroupName $rgName -Location $location -AllocationMethod Dynamic
+    $subnetconfig = New-AzureRmVirtualNetworkSubnetConfig -Name $subnet1Name -AddressPrefix $vnetSubnetAddressPrefix
+    $vnet = New-AzureRmVirtualNetwork -Name $vnetName -ResourceGroupName $rgName -Location $location -AddressPrefix $vnetAddressPrefix -Subnet $subnetconfig
+    $nic = New-AzureRmNetworkInterface -Name $nicname -ResourceGroupName $rgName -Location $location -SubnetId $vnet.Subnets[0].Id -PublicIpAddressId $pip.Id
+
+##### Compute
+
+    ## Setup local VM object
+    $cred = Get-Credential
+    $vm = New-AzureRmVMConfig -VMName $vmName -VMSize $vmSize
+
+    $vm = Add-AzureRmVMNetworkInterface -VM $vm -Id $nic.Id
+
+    $osDiskUri = "https://test.blob.core.windows.net/vhds/osdiskforlinuxsimple.vhd"
+    $vm = Set-AzureRmVMOSDisk -VM $vm -Name $osDiskName -VhdUri $osDiskUri -CreateOption attach -Linux
+
+    ## Create the VM in Azure
+    New-AzureRmVM -ResourceGroupName $rgName -Location $location -VM $vm -Verbose -Debug
+
+---------------
+
+## 
+
+## Specific steps to Azurify OEL 
+
+The following are the steps I used on our Linux image from the following source:
+
+https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-oracle-create-upload-vhd
+
+Recommended:
+> it is recommended that you use standard partitions rather than LVM (often the default for many installations). This will avoid LVM name conflicts with cloned VMs, particularly if an OS disk ever needs to be attached to another VM for troubleshooting. LVM or RAID may be used on data disks if preferred.
+
+**Swap**:
+```
+swapoff -a
+vi /etc/fstab
+shutdown -r now
+```
+
+**Addons Enabled**
+
+Change `/etc/yum.repos.d/public-yum-ol7.repo` (can't copy/paste the patch, ugh)
+
+**Kernel**
+
+Note: UEK3 is now _recommended_ in Azure.
+
+**3,4. Networking**
+
+```
+cat > /etc/sysconfig/networks <<END
+NETWORKING=yes
+HOSTNAME=localhost.localdomain
+END
+
+cat > /etc/sysconfig/network-scripts/ifcfg-eth0 <<END
+TYPE=Ethernet
+BOOTPROTO=dhcp
+IPV6INIT=no
+DEVICE=eth0
+ONBOOT=yes
+PEERDNS=yes
+USERCTL=no
+END
+```
+
+
+
+**5. udev***
+
+```
+sudo ln -s /dev/null /etc/udev/rules.d/75-persistent-net-generator.rules
+```
+
+**6. chkconfig network**
+
+No-op. Already set for runlevels 2345
+
+**6.1 networking**
+
+Networking wasn't working on VBox. OEL7 uses `enp0s3` instead of `eth0`
+so copied
+
+```
+cat ifcfg-eth0 | sed 's/eth0/enp0s3/' > ifcfg-enp0s3
+```
+
+NB: later did the same thing with enp0s8 for host-only
+
+**7. python-pyasn1**
+
+After 6.1 above, `yum install python-pyasn1` works
+
+**8. Updates**
+
+Skipping - 258 packages, 268 MB to install
+
+**9. Boot param**
+
+```
+cat /etc/default/grub |
+  sed 's/crashkernel=auto//' |
+  sed 's/rhgb quiet/rootdelay=300 console=ttyS0 earlyprintk=ttyS0 net.ifnames=0/ >
+  /etc/default/grub.new
+```
+
+**10. Rebuild grub**
+
+grub2-mkconfig -o /boot/grub2/grub.cfg
+
+**11. Enable SSH - already done**
+
+(changing from NAT to Host-Only) Yay! I have ssh
+
+
+**12. Linux azure agent**
+
+```
+yum install WALinuxAgent
+systemctl enable waagent
+```
+
+**13. Do not create swap**
+
+Already done
+
+```
+mv /etc/waagent.conf /etc/waagent.conf.orig
+cat /etc/waagent.conf.orig |
+  sed -e 's/ResourceDisk.EnableSwap=n/ResourceDisk.EnableSwap=y/' \
+      -e 's/ResourceDisk.SwapSizeMB=0/ResourceDisk.SwapSizeMB=2048/' > /etc/waagent.conf
+```
+**14. Deprovision**
+
+```
+waagent -force -deprovision -verbose
+export HISTSIZE=0
+logout
+```
+
+Output:
+
+```
+WARNING! The waagent service will be stopped.
+WARNING! All SSH host key pairs will be deleted.
+WARNING! Cached DHCP leases will be deleted.
+WARNING! root password will be disabled. You will not be able to login as root.
+WARNING! /etc/resolv.conf will be deleted.
+2017/03/02 19:08:01.733877 VERBOSE run cmd '/sbin/service waagent stop'
+2017/03/02 19:08:01.940758 VERBOSE run cmd 'hostname localhost.localdomain'
+2017/03/02 19:08:01.950915 INFO examine /proc/net/route for primary interface
+2017/03/02 19:08:01.952083 INFO primary interface is [enp0s3]
+2017/03/02 19:08:01.952515 INFO interface [lo] has flags [73], is loopback [True]
+2017/03/02 19:08:01.952713 INFO interface [lo] skipped
+2017/03/02 19:08:01.952962 INFO interface [enp0s3] has flags [4163], is loopback [False]
+2017/03/02 19:08:01.953117 INFO interface [enp0s3] selected
+```
+
+## Getting to fixed disk:
+
+scp
+
+----
